@@ -1,70 +1,95 @@
-# Visualizer App
+<div align="center">
+  <img src="src/assets/hero.png" alt="Visualizer App" width="120" />
 
-Editor de escritorio para crear visualizers de música con espectro reactivo, fondo, textos y exportación para YouTube.
+  <h1>Visualizer App</h1>
+  <p><strong>Turn sound into something you can see.</strong></p>
+  <p>A desktop music-visualizer studio for building layered, audio-reactive scenes and exporting them as MP4.</p>
 
-## Desarrollo local
+  <p>
+    <img alt="Linux x86_64" src="https://img.shields.io/badge/platform-Linux%20x86__64-8b5cf6?style=for-the-badge&logo=linux&logoColor=white" />
+    <img alt="Tauri 2" src="https://img.shields.io/badge/desktop-Tauri%202-24c8db?style=for-the-badge&logo=tauri&logoColor=white" />
+    <img alt="React" src="https://img.shields.io/badge/UI-React%2019-149eca?style=for-the-badge&logo=react&logoColor=white" />
+    <img alt="TypeScript" src="https://img.shields.io/badge/code-TypeScript-3178c6?style=for-the-badge&logo=typescript&logoColor=white" />
+  </p>
+</div>
+
+---
+
+## 🎚️ Make the music visible
+
+Build a visualizer your way: import a track, shape the scene with independent layers, and watch the composition react in real time. From clean spectrum bars to kaleidoscopic motion, the editor keeps the controls close and the canvas front and center.
+
+### ✨ In the studio
+
+| 🎛️ Layered visuals | 🎵 Audio-reactive |
+|:--|:--|
+| Combine spectrum, oscillator, kaleidoscope, background, and text layers. Edit each visualizer independently. | Choose waveform or FFT oscillators, tune frequency ranges in Hz, and shape rise/fall response and maximum height. |
+| 🌈 **Style every layer** | 🖼️ **Build the scene** |
+| Order multiple gradient colors, adjust transforms, and tailor spectrum presets from bars and blocks to dots, lines, area, and radial. | Position, rotate, scale, and filter the background; add editable text and preview in 16:9, 4:3, or 1:1. |
+
+### 📦 Export your mix
+
+Record the live canvas preview and let **FFmpeg** encode an **H.264/AAC MP4**. The desktop app offers a destination picker, shows export progress, supports cancellation, and uses the selected audio range and fades. By default, exports go to your `Downloads` folder.
+
+> **Export note:** recording follows the preview canvas dimensions and runs in real time. A deterministic, offline full-resolution render is not implemented yet.
+
+## 🚀 Get started
+
+### Run the desktop app
+
+Install Node.js, Rust, the Linux prerequisites for [Tauri 2](https://v2.tauri.app/start/prerequisites/), and FFmpeg. Then:
 
 ```bash
+git clone https://github.com/TrigerDottot/visualizer-app.git
+cd visualizer-app
 npm install
-npm run dev
-```
-
-La interfaz funciona en navegador para iterar rápidamente. La integración Tauri se inicia con:
-
-```bash
 npm run tauri dev
 ```
 
-En Linux, Tauri requiere las bibliotecas de desarrollo GTK/WebKit del sistema. Si `cargo test` falla buscando `glib-2.0`, instala las dependencias de Tauri con permisos de administrador.
+Check that FFmpeg is available:
 
-## Funcionalidad actual
+```bash
+ffmpeg -version
+```
 
-- Editor oscuro con capas de audio, fondo, visualizadores independientes y textos.
-- Capas de visualizador de espectro, oscilador y kaleidoscopio, que pueden coexistir y editarse por separado.
-- Espectros de barras sólidas, bloques segmentados, puntos, puntos finos, línea, área y radial.
-- El oscilador admite fuente de forma de onda temporal o magnitudes FFT, además de amplitud, ancho de línea y cantidad de muestras.
-- El kaleidoscopio usa el fondo después de sus transformaciones y filtros para crear la superficie reflejada; sin fondo, usa una geometría radial reactiva como respaldo.
-- Controles de transformación por capa: X, Y, escala, rotación e inclinación horizontal.
-- Controles de rango FFT en Hz, sensibilidad/respuesta, altura máxima, suavidad independiente al subir y bajar, cantidad, tamaño, ancho, separación, espejo, redondeo, opacidad y degradado.
-- Los degradados son paradas ordenadas, se distribuyen uniformemente según su orden y mantienen un mínimo de dos paradas. En modo sólido sólo se usa el color principal.
-- La última capa de visualizador no se puede eliminar; el proyecto siempre conserva al menos una.
-- Importación de audio WAV/MP3 e imágenes por selector o drag & drop.
-- Proyectos `.vproj` portables como JSON único con recursos embebidos.
-- Plantillas sin audio.
-- Relaciones 16:9, 4:3 y 1:1; FPS 24, 30 y 60.
-- Previsualización, transporte y pantalla completa.
+For quick UI work in a browser, run `npm run dev`. Native project dialogs and FFmpeg export are available in the Tauri desktop app.
 
-## Estado del MVP
+### Build Linux packages
 
-### Hecho
+```bash
+npm run tauri build
+```
 
-- Shell de escritorio Tauri para Linux x86_64.
-- Panel de capas seleccionable con propiedades por capa.
-- Renombrado de capas y edición completa de textos (posición, escala, ángulo, espaciado, sombra, desenfoque y reacción dinámica al ritmo del audio).
-- Preview reactivo mediante `AnalyserNode` y caché de imágenes.
-- Render del oscilador desde waveform o FFT y render del kaleidoscopio sobre el fondo transformado.
-- Transformaciones por visualizador y editor de degradados ordenados con mínimo de dos paradas.
-- Regla de seguridad que impide eliminar la última capa de visualizador.
-- Rango de audio, volumen, seek, control de reproducción, botones de audición (inicio y fin) y fundidos (fade in / out).
-- Controles de fondo con transformaciones, volteos X/Y, filtros (brillo, contraste, saturación) y tramas configurables (cuadrícula, puntos, líneas).
-- Persistencia de proyectos `.vproj` portable con integración Tauri de contenedor ZIP nativo y compatibilidad con JSON.
-- Exportación a MP4 H.264/AAC con FFmpeg con sincronización de rango de audio recortado, selector de destino, progreso en porcentaje y botón de cancelación.
-- Presets de espectro con rango FFT completo y geometría sin hueco lateral.
-- Bundles `.deb`, `.rpm` y `.AppImage`.
+The generated `.deb`, `.rpm`, and `.AppImage` bundles are placed under:
 
-### Pendiente
+```text
+src-tauri/target/release/bundle/
+```
 
-- Plantillas cargables desde una galería dedicada en la interfaz.
-- Curvatura geométrica avanzada en capas de texto.
-- Pipeline de renderizado offline determinista fotograma a fotograma en canvas fuera de pantalla.
+## 🧰 Built with
 
-## Verificación
+**React · TypeScript · Vite · Tauri 2 · Rust · Canvas 2D · FFmpeg**
+
+The frontend owns the editor and real-time canvas composition. The Rust/Tauri backend handles native project files, destination dialogs, and FFmpeg export.
+
+## 🗺️ What's next
+
+- Offline, frame-by-frame rendering for full-resolution exports.
+- A browsable gallery of reusable project templates.
+- Curved text layouts and more advanced typography controls.
+- Broader platform support.
+
+## 🧪 Development checks
 
 ```bash
 npm test -- --run
 npm run build
 npm run lint
-npm run tauri build
+cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
-`npm run tauri build` regenera los bundles `.deb`, `.rpm` y `.AppImage`. La exportación FFmpeg final requiere completar esa integración; el empaquetado Tauri requiere las dependencias nativas Linux descritas arriba.
+---
+
+<div align="center">
+  <sub>Made for music that deserves more than a static image. 🎶</sub>
+</div>
